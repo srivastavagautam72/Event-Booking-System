@@ -3,64 +3,193 @@
 ## Demo
 ### **https://swiftseats.vercel.app/**
 
-## Overview
-SwiftSeats is a full-featured web application built with Next.js and TypeScript. It allows users to discover events, book tickets, and leave reviews. Event organizers can manage their events, receive payments securely through Stripe, and customize profile visibility settings.
+🎟️ SwiftSeats – Event Booking System
+📌 Description
 
-## Features
+SwiftSeats is a full-stack Event Booking System that allows users to explore upcoming events, reserve tickets, and receive email confirmations. The platform also supports booking cancellation with automated email notifications.
 
-### Authentication
+The application is built using React.js (Frontend), Node.js & Express.js (Backend APIs), and MongoDB (Database) with integrated email services for real-time booking communication.
 
-- **Secure Login**: Users can log into their accounts.
-- **Account Management**: Users can update their profiles and adjust privacy settings.
+🚀 Key Requirements Implemented
 
-### Event Management
-- **Discover Events**: Browse a list of upcoming events with detailed information.
-- **Book Tickets**: Reserve tickets for events with secure payment processing via Stripe.
-- **Leave Reviews**: Rate and review events after attending.
+✅ Browse upcoming events with detailed information
 
-### User Experience
+✅ Event booking and ticket reservation logic
 
-- **Responsive Design**: Optimized for seamless use across desktop and mobile devices.
-- **User-Friendly Interface**: Simple and intuitive navigation for effortless booking and event management.
+✅ Secure data storage using MongoDB
 
-### Organizer Tools
+✅ Email confirmation on successful booking
 
-- **Manage Events**: View and edit event details, including availability.
-- **Profile Customization**: Adjust profile visibility and add profile pictures.
-- **Real-Time Updates**: Organizers receive instant updates on ticket purchases and reviews.
+✅ Booking cancellation with email notification
 
-## Technologies Used
-- **Next.js**: React framework for server-side rendering and static site generation.
-- **TypeScript**: Enhances code quality with static typing.
-- **TailwindCSS**: Utility-first CSS framework for fast and responsive design.
-- **Stripe API**: Secure and efficient payment processing.
-- **Axios**: Simplifies API requests for smooth data handling.
+✅ RESTful API for managing events and bookings
 
-## Getting Started
-### Prerequisites
-Make sure you have Node.js and npm installed on your machine.
+🛠️ Tech Stack & Tools Used
+Frontend
 
-1. **Clone the repository**:
-```bash
-git clone https://github.com/Fabulosu/event-booking-system.git
-cd event-booking-system
-```
-2. **Install dependencies:**
-```bash
+React.js – Event listings and booking forms
+
+React Router – Client-side navigation
+
+Axios – API communication
+
+Backend
+
+Node.js – Server-side runtime
+
+Express.js – REST API development
+
+Database
+
+MongoDB – Stores event, booking, and user data
+
+Mongoose – MongoDB object modeling
+
+Email Service
+
+Nodemailer (or SendGrid) – Email notifications for bookings and cancellations
+
+📂 **Project Structure (High-Level)
+SwiftSeats/
+│
+├── client/              # React frontend
+│   ├── components/
+│   ├── pages/
+│   └── routes/
+│
+├── server/              # Node & Express backend
+│   ├── controllers/
+│   ├── models/
+│   ├── routes/
+│   └── config/
+│
+├── .env.example
+├── package.json
+└── README.md
+
+⚙️ Features
+👤 User Features**
+
+Browse and view detailed event information
+
+Book tickets securely
+
+Receive email confirmation after booking
+
+Cancel bookings with email notification
+
+View booking history
+
+🗂️ Admin / Organizer Features
+
+Create and manage events
+
+Update ticket availability
+
+View bookings per event
+
+🔌 API Documentation
+Base URL
+http://localhost:5000/api
+
+1️⃣ Get All Events
+GET /events
+
+2️⃣ Get Single Event
+GET /events/:id
+
+3️⃣ Create Booking
+POST /bookings
+
+
+Request Body:
+
+{
+  "userId": "string",
+  "eventId": "string",
+  "tickets": 2,
+  "email": "user@example.com"
+}
+
+4️⃣ Cancel Booking
+DELETE /bookings/:id
+
+📨 Email Notification Flow
+
+On successful booking → Confirmation email sent
+
+On cancellation → Cancellation email sent
+
+Email service configured via environment variables
+
+🔐 Environment Variables
+
+Create a .env file in the root directory and add the following:
+
+# Server
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+
+# Email Configuration (Nodemailer Example)
+EMAIL_SERVICE=gmail
+EMAIL_USER=your_email@gmail.com
+EMAIL_PASS=your_app_password
+
+# OR (SendGrid Example)
+SENDGRID_API_KEY=your_sendgrid_api_key
+EMAIL_FROM=your_verified_email@example.com
+
+🧪 Getting Started (Setup Guide)
+1️⃣ Clone the Repository
+git clone https://github.com/srivastavagautam72/swiftseats.git
+cd swiftseats
+
+2️⃣ Install Dependencies
+Install Backend Dependencies
+cd server
 npm install
-```
-**3.Set up environment variables:**
 
-Create a .env file in the root of the project and add the environment variables from .env.example.
+Install Frontend Dependencies
+cd ../client
+npm install
 
-**4.Run the development server:**
+3️⃣ Setup Environment Variables
 
-```bash
-npm run dev
-```
+Create a .env file in the server folder and add the required variables (see above).
 
-Open http://localhost:3000 with your browser to see the result.
+4️⃣ Run the Application
+Start Backend
+cd server
+npm start
 
-## License
+Start Frontend
+cd client
+npm start
+
+
+Frontend runs on:
+
+http://localhost:3000
+
+
+Backend runs on:
+
+http://localhost:5000
+
+📦 Deliverables
+
+✔ Fully functional SwiftSeats Event Booking Application
+
+✔ Email notifications for booking and cancellation
+
+✔ MongoDB integration for event & booking storage
+
+✔ Sample .env configuration
+
+✔ REST API documentation
+
+✔ Complete setup guide
+
+📜 License
 
 This project is licensed under the MIT License.
